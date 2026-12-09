@@ -8,8 +8,9 @@ Proyecto 8 (brazo que aprende por demostración). Todo corre en el ESP32: sin la
 | `ArmAI.h` | La IA: red neuronal, entrenamiento con Adam y detector de colisiones. C++ puro. |
 | `WebPage.h` | El panel web (HTML + JavaScript), que sirve el propio ESP32. |
 | `ConsoleLog.h` | Salida del Monitor Serie que también se muestra en el panel. |
+| `Logo.h` | Logo del equipo que aparece en la esquina del panel (imagen WebP de 37 kB). |
 
-Los cuatro archivos van en una carpeta llamada `ArmStandalone_AI`. Placa **ESP32 Dev Module**, Partition Scheme **Default 4MB with spiffs**, librería **ESP32Servo**. WiFi, WebServer, Preferences y LittleFS vienen incluidas con el ESP32. El cableado no cambia.
+Los cinco archivos van en una carpeta llamada `ArmStandalone_AI` (en Arduino IDE se ven como 5 pestañas). Placa **ESP32 Dev Module**, Partition Scheme **Default 4MB with spiffs**, librería **ESP32Servo**. WiFi, WebServer, Preferences y LittleFS vienen incluidas con el ESP32. El cableado no cambia.
 
 **Antes de subirlo por primera vez**
 1. `AP_PASS`: cambien la contraseña del Wi-Fi (mínimo 8 caracteres).
@@ -40,6 +41,8 @@ Cuando tengan grabadas las 3 rutinas finales, descarguen `RutinasGuardadas.h`, p
 | IA: entrenamiento / lo que aprendió | Botón Entrenar, progreso, curva de aprendizaje y límite sin IA vs con IA. |
 | Ciclos | Una fila por ciclo (tiempo, RMS por articulación, pico de la IA) y 3 descargas CSV. |
 | STOP | Siempre visible abajo. |
+| Encabezado | Estado del brazo, botones **ES / EN** para cambiar el idioma de toda la página y el logo del equipo (tóquenlo para verlo en grande). |
+| Comandos de voz | Cuadro debajo del encabezado: escriban o dicten «reproducir», «parar», «rutina dos», «velocidad 1,5», «repetir 3 veces», «abrir pinza», etc. El 🎤 de la página usa la voz del navegador, que necesita https e internet, así que en el brazo normalmente no está disponible. Lo que funciona siempre es tocar el cuadro y usar el 🎤 del **teclado del celular** (Gboard o iPhone; descarguen el idioma para usarlo sin conexión). La lista completa está en «Comandos de voz». |
 
 Los botones físicos siguen funcionando si se desconecta el celular:
 - **PLAY** reproduce la rutina seleccionada con la velocidad y el loop que estén puestos en el panel.

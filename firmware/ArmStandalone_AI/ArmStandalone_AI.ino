@@ -15,6 +15,7 @@
     ArmAI.h                neural network + training + collision detector
     WebPage.h              the web panel (HTML/JS)
     ConsoleLog.h           Serial output that the web panel also shows
+    Logo.h                 team logo shown on the web panel
 
   Board: "ESP32 Dev Module", Partition Scheme: "Default 4MB with spiffs".
   Library: ESP32Servo. Preferences, LittleFS, WiFi and WebServer come with the ESP32 core.
@@ -64,6 +65,7 @@
 #include "ArmAI.h"
 #include "WebPage.h"
 #include "ConsoleLog.h"
+#include "Logo.h"
 
 // Routines kept inside the code (made by the panel, see the header comment). Optional file.
 struct SavedRoutine {
@@ -233,6 +235,7 @@ char recName[NAME_LEN];              // name for the routine being recorded
 
 int calRawLow[N]  = {-1, -1, -1, -1};
 int calRawHigh[N] = {-1, -1, -1, -1};
+int calBackLow[N], calBackHigh[N];  // calibration before the current attempt (restored if it fails)
 
 Mode mode = IDLE;
 Mode afterMove = IDLE;
@@ -359,8 +362,9 @@ bool calibrated() {
   return true;
 }
 
+// a joint without a valid calibration uses a rough raw -> angle scale (never absurd values)
 float rawToAngle(int j, float raw) {
-  if (!POT_COUPLED || calRawLow[j] < 0 || calRawHigh[j] < 0)
+  if (!POT_COUPLED || !jointCalibrated(j))
     return raw * 180.0f / 4095.0f;
   return CAL_LOW + (raw - calRawLow[j]) * (float)(CAL_HIGH - CAL_LOW) / (calRawHigh[j] - calRawLow[j]);
 }
@@ -1190,7 +1194,16 @@ void playTickStep() {
 // ---------------- actions ----------------
 bool armBusy() { return mode == MOVING || mode == PLAYING || mode == CALIBRATING || mode == AI_LEARNING; }
 
+void calAbort() {                    // calibration interrupted: keep the previous one
+  if (mode == CALIBRATING || (mode == MOVING && afterMove == CALIBRATING)) {
+    memcpy(calRawLow, calBackLow, sizeof(calRawLow));
+    memcpy(calRawHigh, calBackHigh, sizeof(calRawHigh));
+    Out.println("Calibration cancelled: previous calibration kept.");
+  }
+}
+
 void stopHold() {
+  calAbort();
   aiCancel();
   limitsOn = true;
   mode = IDLE;
@@ -1198,6 +1211,7 @@ void stopHold() {
 }
 
 void stopRelease() {
+  calAbort();
   aiCancel();
   limitsOn = true;
   releaseArm();
@@ -1244,6 +1258,8 @@ void startCalibration() {
   Out.println("Calibrating (10 and 170 deg per joint). Keep hands clear.");
   limitsOn = false;
   for (int j = 0; j < N; j++) attachHolding(j);
+  memcpy(calBackLow, calRawLow, sizeof(calRawLow));
+  memcpy(calBackHigh, calRawHigh, sizeof(calRawHigh));
   calJoint = 0;
   calStep = 1;
   Out.print("  "); Out.println(NAMES[calJoint]);
@@ -1457,6 +1473,11 @@ void apiPoll() {
   bool moving = mode == MOVING || mode == PLAYING;
   for (int j = 0; j < N; j++) a[j] = moving ? measNow[j] : rawToAngle(j, readRaw(j));
   s += ",\"meas\":"; jsonArr(s, a, N, 1);
+  s += ",\"jcal\":[";
+  for (int j = 0; j < N; j++) { if (j) s += ','; s += jointCalibrated(j) ? "true" : "false"; }
+  s += "],\"raw\":[";
+  for (int j = 0; j < N; j++) { if (j) s += ','; s += moving ? 0 : readRaw(j); }
+  s += ']';
   s += ",\"cmd\":"; jsonArr(s, currentAngle, N, 1);
   s += ",\"grip\":\""; s += gripIsClosed() ? "closed" : "open"; s += '"';
   s += ",\"lim\":["; jsonArr(s, JOINT_MIN, N, 0); s += ','; jsonArr(s, JOINT_MAX, N, 0); s += ']';
@@ -1661,6 +1682,10 @@ void setupWeb() {
   if (!WiFi.softAP(AP_SSID, AP_PASS)) { Out.println("Wi-Fi: could not start the access point."); return; }
   WiFi.setTxPower(WIFI_POWER_8_5dBm);   // enough for a classroom, fewer current peaks
   server.on("/", HTTP_GET, []() { server.send_P(200, "text/html", WEB_PAGE); });
+  server.on("/logo.webp", HTTP_GET, []() {
+    server.sendHeader("Cache-Control", "max-age=86400");
+    server.send_P(200, "image/webp", (const char*)LOGO_WEBP, sizeof(LOGO_WEBP));
+  });
   server.on("/api/poll",   HTTP_GET, apiPoll);
   server.on("/api/cycles", HTTP_GET, apiCycles);
   server.on("/api/cmd",    HTTP_GET, apiCmd);
@@ -1793,7 +1818,14 @@ void loop() {
               Out.println("AI models cleared (new calibration): retrain each routine (hold GRIP 2 s).");
               if (sampleCount > 0) makeSmooth();
             }
-            else Out.println("Calibration incomplete: NOT saved.");
+            else {
+              Out.print("Calibration FAILED for:");
+              for (int j = 0; j < N; j++) if (!jointCalibrated(j)) Out.printf(" %s", NAMES[j]);
+              Out.println(". Its pot barely changed between 10 and 170 deg: check the wire from the pot's middle pin");
+              Out.println("  to the ESP32 and that the pot turns with the servo shaft. NOT saved; previous calibration kept.");
+              memcpy(calRawLow, calBackLow, sizeof(calRawLow));
+              memcpy(calRawHigh, calBackHigh, sizeof(calRawHigh));
+            }
             limitsOn = true;
             goHome(false);
           }
