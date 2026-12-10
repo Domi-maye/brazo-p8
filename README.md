@@ -14,10 +14,10 @@ Funciona así:
 
 | Integrante | Rol / aportes principales |
 |---|---|
-| _Nombre 1_ | _p. ej. diseño CAD e impresión_ |
-| _Nombre 2_ | _p. ej. electrónica y cableado_ |
-| _Nombre 3_ | _p. ej. firmware original y calibración_ |
-| _Nombre 4_ | _p. ej. validación, análisis biomecánico e informe_ |
+| Daniela Fernández | _Diseño CAD e impresión_ |
+| _Doménica Salazar_ | _Electrónica y cableado_ |
+| _Adalys Samaniego_ | _Firmware original y calibración_ |
+| _Mayerli Andrango_ | _Validación, análisis biomecánico e informe_ |
 
 El detalle de quién hizo qué está en [docs/bitacora.md](docs/bitacora.md) y en el historial de commits.
 
@@ -60,14 +60,3 @@ datos/                    CSV exportados desde el brazo
 | Panel web | Funciona sin internet y sin app. Hace de pantalla y de control. |
 | Datos para validación | CSV con la trayectoria grabada, la ordenada y la medida, y con el tiempo y el error de cada ciclo. |
 
-## Estado
-
-- [x] Firmware con rutinas, panel web e IA
-- [ ] Compilado y probado en el brazo real
-- [ ] Rangos reales de cada articulación en `JOINT_MIN` / `JOINT_MAX`
-- [ ] 3 rutinas finales grabadas y exportadas a `RutinasGuardadas.h`
-- [ ] Archivos CAD y STL subidos
-- [ ] Lista de materiales con costos reales
-- [ ] Mediciones de validación (10 repeticiones, repetibilidad en mm)
-- [ ] Análisis biomecánico (rangos de movimiento y torque)
-- [ ] Informe final
