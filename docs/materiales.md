@@ -1,22 +1,22 @@
 # Lista de materiales
 
-Llenen la cantidad real, el precio que pagaron y dónde lo compraron. Los componentes salen del firmware y del cableado; agreguen lo que falte (tornillos, rodamientos, etc.).
+Costos reales en USD. Los componentes prestados o que ya teníamos se indican con su origen.
 
-| # | Componente | Cantidad | Precio unitario (USD) | Subtotal (USD) | Proveedor / enlace |
+| # | Componente | Cantidad | Precio unitario (USD) | Subtotal (USD) | Origen |
 |---|---|---|---|---|---|
-| 1 | ESP32 DevKit (ESP32 Dev Module) | 1 | | | |
-| 2 | Servo MG90S (engranajes metálicos) | 4 | | | |
-| 3 | Servo SG90 (gripper) | 1 | | | |
-| 4 | Potenciómetro (valor: ___ kΩ) | 4 | | | |
-| 5 | Pulsador | 3 | | | |
-| 6 | Condensador electrolítico 1000 µF ≥ 10 V | 1 | | | |
-| 7 | Cargador / fuente 5 V (corriente: ___ A) | 1 | | | |
-| 8 | Cables Dupont / protoboard | | | | |
-| 9 | Filamento (material: ___, gramos usados: ___) | | | | |
-| 10 | Tornillería (detallar) | | | | |
-| 11 | Espuma del gripper | | | | |
-| | **Total** | | | | |
+| 1 | ESP32 DevKit (ESP32 Dev Module) | 1 | — | 0,00 | Prestado por el laboratorio |
+| 2 | Servo MG90S (engranajes metálicos): base, codo, muñeca | 3 | 5,00 | 10,00 | 2 comprados, 1 prestado por el profesor |
+| 3 | Servo MG945 (hombro) | 1 | — | 0,00 | Prestado por el laboratorio |
+| 4 | Servo SG90 (gripper) | 1 | 3,00 | 3,00 | Comprado |
+| 5 | Potenciómetro WH148 B10K (10 kΩ) | 4 | 0,50 | 2,00 | Comprado |
+| 6 | Condensador electrolítico 1000 µF 16 V | 1 | 1,00 | 1,00 | Ya lo teníamos |
+| 7 | Cargador de celular 5 V (abierto para usar sus cables) | 1 | — | 0,00 | Ya lo teníamos |
+| 8 | Protoboard | 1 | — | 0,00 | Prestado por el laboratorio |
+| 9 | Tornillos autorroscantes y cables Dupont | — | — | 5,00 | Comprado |
+| 10 | Filamento PLA (287 g) | 287 g | 0,02 / g | 5,74 | Impresora del laboratorio; costo calculado por el slicer a 20 USD/kg |
+| 11 | Espuma de 2 mm (almohadillas del gripper) | — | — | — | Sin costo registrado |
+| | **Total** | | | **26,74** | |
 
 Notas:
-- El costo del filamento puede calcularse como gramos usados × precio por gramo del rollo. El slicer dice cuántos gramos usa cada pieza.
-- La rúbrica pide costos **reales**: guarden facturas o capturas de las compras.
+- Los 3 pulsadores del primer firmware no se montaron en la versión final: el brazo se controla desde el celular.
+- Los gramos y el costo del filamento salen del slicer (Bambu Studio); el detalle por pieza está en [../cad/README.md](../cad/README.md).

@@ -21,19 +21,33 @@ Pasen los rangos medidos, con unos grados de margen, a `JOINT_MIN` / `JOINT_MAX`
 
 El peor caso es el brazo **horizontal y extendido**, porque ahí el brazo de palanca de cada peso es máximo.
 
-τ = Σ mᵢ · g · dᵢ
+τ = Σ mᵢ · g · dᵢ  →  en kg·cm: τ = Σ mᵢ (kg) · dᵢ (cm)
 
 donde mᵢ es la masa de cada pieza, servo o carga, y dᵢ es la distancia horizontal desde el eje de la articulación hasta el centro de masa de esa pieza.
 
+**Masas usadas** (estimadas; reemplazar por las pesadas en balanza):
+
+| Elemento | Masa (g) | Fuente |
+|---|---|---|
+| Servo MG90S | 13,4 | Datasheet |
+| Servo SG90 | 9 | Datasheet |
+| Potenciómetro WH148 | ~4 | Estimado |
+| Juego de articulación MG90S impreso (caja, tapa, 2 brazos) | ~25 | Slicer |
+| Brazos de una articulación (servo + potenciómetro) | ~10 | Slicer |
+| Gripper impreso | 20,45 | Slicer |
+
+**Distancias:** 6,0 cm entre articulaciones (6,4 cm hombro–codo, que se redondea a 6 en el cálculo). Centro de masa del gripper con su servo a ~4 cm del eje de la muñeca.
+
 | Articulación | Masas que carga (g) y distancias (cm) | Torque requerido (kg·cm) | Torque del servo (kg·cm) | Factor de seguridad |
 |---|---|---|---|---|
-| Hombro | | | MG90S ≈ 1,8 a 4,8 V** | |
-| Codo | | | MG90S ≈ 1,8 a 4,8 V** | |
-| Muñeca | | | MG90S ≈ 1,8 a 4,8 V** | |
+| Base | Gira en el plano horizontal: la gravedad no genera torque sobre su eje, solo la inercia y la fricción | ≈ 0 | MG90S ≈ 1,8 a 4,8 V | — |
+| Hombro | Todo el brazo hacia adelante (codo, muñeca y gripper) | ≈ 1,4 (sin contar los brazos de la horquilla) | **MG945** ≈ 10 a 4,8 V | ≈ 7 |
+| Codo | Muñeca completa (~42 g) a 6 cm + gripper con su servo (~29,5 g) a 10 cm + brazos (~10 g) a 3 cm | 0,042·6 + 0,0295·10 + 0,010·3 ≈ **0,58** | MG90S ≈ 1,8 a 4,8 V | ≈ 3,1 |
+| Muñeca | Gripper con su servo (~29,5 g) a 4 cm + brazos (~10 g) a 3 cm | 0,0295·4 + 0,010·3 ≈ **0,15** | MG90S ≈ 1,8 a 4,8 V | ≈ 12 |
 
-\** Verifiquen el valor en el datasheet de sus servos.
+**Por qué el hombro lleva un MG945:** con un MG90S el hombro necesitaba unos 1,4 kg·cm y el servo se traba a unos 1,8 kg·cm, así que el margen era muy pequeño y en la práctica no podía levantar el brazo extendido. El MG945 (≈ 10 kg·cm a 4,8 V, ≈ 12 a 6 V) da un margen de unas 7 veces. El codo y la muñeca siguen con MG90S porque cargan mucho menos.
 
-Para llenarla: pesen cada pieza impresa y cada servo, y midan en el CAD las longitudes de los eslabones y los centros de masa. Incluyan la carga que levanta el gripper (por ejemplo el cubo).
+Para el informe: pesen cada pieza impresa y cada servo, y vuelvan a calcular la tabla con esos valores. Incluyan la carga que levanta el gripper (por ejemplo el cubo) en el hombro, el codo y la muñeca.
 
 ## 3. Decisiones de diseño justificadas
 

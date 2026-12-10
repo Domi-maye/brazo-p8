@@ -7,7 +7,7 @@ Tomado de los pines definidos en el firmware. Si cambian un pin, cámbienlo aqu�
 | Elemento | Señal | Pin del ESP32 | Alimentación |
 |---|---|---|---|
 | Servo BASE (MG90S) | señal | GPIO13 | +5 V del cargador |
-| Servo HOMBRO (MG90S) | señal | GPIO18 | +5 V del cargador |
+| Servo HOMBRO (MG945) | señal | GPIO18 | +5 V del cargador |
 | Servo CODO (MG90S) | señal | GPIO19 | +5 V del cargador |
 | Servo MUÑECA (MG90S) | señal | GPIO23 | +5 V del cargador |
 | Servo GRIPPER (SG90) | señal | GPIO25 | +5 V del cargador |
@@ -15,12 +15,14 @@ Tomado de los pines definidos en el firmware. Si cambian un pin, cámbienlo aqu�
 | Potenciómetro HOMBRO | cursor | GPIO33 | extremos a 3V3 y GND |
 | Potenciómetro CODO | cursor | GPIO34 | extremos a 3V3 y GND |
 | Potenciómetro MUÑECA | cursor | GPIO35 | extremos a 3V3 y GND |
-| Botón GRIP | una pata | GPIO26 | la otra pata a GND |
-| Botón REC | una pata | GPIO27 | la otra pata a GND |
-| Botón PLAY | una pata | GPIO14 | la otra pata a GND |
+| Botón GRIP (opcional) | una pata | GPIO26 | la otra pata a GND |
+| Botón REC (opcional) | una pata | GPIO27 | la otra pata a GND |
+| Botón PLAY (opcional) | una pata | GPIO14 | la otra pata a GND |
 | LED de estado | (el azul de la placa) | GPIO2 | — |
 | Condensador 1000 µF | + a 5 V, franja a GND | — | cerca de los servos |
 | Cargador 5 V | +5 V al pin VIN/5V del ESP32 y a los servos | — | GND común con el ESP32 |
+
+Los botones son opcionales: en la versión final no se montaron, porque el brazo se controla desde el celular. El firmware los sigue aceptando si se conectan.
 
 ## Reglas importantes
 
@@ -28,6 +30,9 @@ Tomado de los pines definidos en el firmware. Si cambian un pin, cámbienlo aqu�
 - Todos los GND van unidos: cargador, servos y ESP32.
 - Los potenciómetros están en pines **ADC1** (32–35), que siguen funcionando con el Wi-Fi encendido.
 - Los botones no necesitan resistencias, porque el código activa las resistencias pull-up internas.
+- Los servos **nunca** se alimentan desde el ESP32 ni desde el USB, siempre desde el cargador.
+- El MG945 del hombro puede pedir unos 2–3 A cuando se traba (valor aproximado de servos de este tamaño; hay que medirlo). Si la placa se reinicia o los servos tiemblan con el brazo extendido, lo primero es revisar la fuente.
+- El condensador de 1000 µF va lo más cerca posible de los servos: absorbe los picos de corriente cuando arrancan varios a la vez.
 
 ## Diagrama
 
