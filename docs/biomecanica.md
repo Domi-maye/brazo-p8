@@ -47,7 +47,5 @@ donde mᵢ es la masa de cada pieza, servo o carga, y dᵢ es la distancia horiz
 
 **Por qué el hombro lleva un MG945:** con un MG90S el hombro necesitaba unos 1,4 kg·cm y el servo se traba a unos 1,8 kg·cm, así que el margen era muy pequeño y en la práctica no podía levantar el brazo extendido. El MG945 (≈ 10 kg·cm a 4,8 V, ≈ 12 a 6 V) da un margen de unas 7 veces. El codo y la muñeca siguen con MG90S porque cargan mucho menos.
 
-Para el informe: pesen cada pieza impresa y cada servo, y vuelvan a calcular la tabla con esos valores. Incluyan la carga que levanta el gripper (por ejemplo el cubo) en el hombro, el codo y la muñeca.
-
 
 Una relación útil para el informe: la IA aprende que el error de seguimiento del hombro y del codo **depende de la pose**, porque la gravedad tira más cuando el brazo está horizontal. Es el mismo efecto que el torque de la tabla anterior, y se ve en la tabla "lo que aprendió" del panel.
