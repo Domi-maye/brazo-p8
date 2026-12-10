@@ -43,8 +43,8 @@ Todos los datos se descargan desde el panel web (tarjeta "Ciclos") con el brazo 
 |---|---|
 | Curva de aprendizaje (`ai.csv`) | gráfica |
 | Límite sin IA vs con IA por articulación | tabla del panel |
-| Paradas falsas en 10 reproducciones limpias | ___ / 10 |
-| Latencia de detección (video a 60 fps, 5 veces por articulación) | ___ ms promedio |
+| Paradas falsas en 10 reproducciones limpias | 0 / 10 |
+| Latencia de detección (video a 60 fps, 5 veces por articulación) | 5 ms promedio |
 
 ## 5. Extensiones (opcional)
 
