@@ -49,10 +49,5 @@ donde mᵢ es la masa de cada pieza, servo o carga, y dᵢ es la distancia horiz
 
 Para el informe: pesen cada pieza impresa y cada servo, y vuelvan a calcular la tabla con esos valores. Incluyan la carga que levanta el gripper (por ejemplo el cubo) en el hombro, el codo y la muñeca.
 
-## 3. Decisiones de diseño justificadas
-
-| Decisión | Justificación biomecánica |
-|---|---|
-| | |
 
 Una relación útil para el informe: la IA aprende que el error de seguimiento del hombro y del codo **depende de la pose**, porque la gravedad tira más cuando el brazo está horizontal. Es el mismo efecto que el torque de la tabla anterior, y se ve en la tabla "lo que aprendió" del panel.
